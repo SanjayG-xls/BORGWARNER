@@ -14,6 +14,8 @@ From the repository root:
 
 Open **http://127.0.0.1:8765/**. Use **Start line** for continuous inspection, **Step one** to inspect a single link, **Pause line**, **Reset**, and the speed control. The app animates each link into the scan zone, runs Python measurement and optional ONNX visual inference, then routes it to OK or NG and shows ten dimensions and the reasons. [FLOWCHARTS.md](FLOWCHARTS.md) contains the project flowchart and custom-architecture chart.
 
+![Synthetic timing-chain inspection monitor](docs/inspection-monitor.png)
+
 The inspection monitor shows four magnified camera regions, crosshair/ROI guides, and per-camera judged lists. Green or red guides follow the measured check result; their positions are illustrative, not measured defect contours. Restart `run_demo.py` after changing its Python files so the camera endpoints update.
 
 The repository includes 24 paired synthetic top/side images (12 OK and 12 NG), 480 toy visual-defect crops, a small CNN checkpoint, and an ONNX model. The first run regenerates missing demo files; later runs reuse them. `generate_demo.py --count 24 --seed 42` regenerates the link dataset explicitly; `generate_visual_demo.py` makes the crop dataset. The toy visual marks are deliberately simple overlays for exercising the training and inference path, **not realistic chain defects**. The OK/NG demo uses illustrative dimensional limits and `simulation=True`; outside simulation the prototype geometry adapter blocks acceptance. The browser app has no camera, actuator, or PLC connection.
